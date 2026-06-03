@@ -2,15 +2,26 @@ import logging
 
 
 
-logging.basicConfig(
+logger = logging.getLogger("unit_management")
+logger.setLevel(logging.INFO)
+
+logger.propagate = False
+
+file_handler = logging.FileHandler("system.log", encoding="utf8")
+file_handler.setLevel(logging.INFO)
+
+console_handler = logging.StreamHandler()
+console_handler.setLevel(logging.INFO)
+
+formatter = logging.Formatter(
     style="{",
-    format="{asctime} | {levelname} | {message}",
-    level=logging.INFO,
-    handlers=[
-        logging.FileHandler("system.log"),
-        logging.StreamHandler()
-        ]
+    fmt="{asctime} | {levelname} | {message}",
+    datefmt="%Y-%m-%d  %H:%M:%S",
     )
 
+file_handler.setFormatter(formatter)
+console_handler.setFormatter(formatter)
 
-logger = logging.getLogger(__name__)
+
+logger.addHandler(file_handler)
+logger.addHandler(console_handler)
